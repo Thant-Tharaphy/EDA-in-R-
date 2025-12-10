@@ -1,0 +1,195 @@
+# EDA
+
+data("iris")
+head(iris)
+
+# 1. Descriptive Statistics
+# 1.1 Measures of Central Tendency
+
+getmode <- function(v) {
+  uniqv <- unique(v)
+  uniqv[which.max(tabulate(match(v, uniqv)))]
+}
+
+cat("\n Mean Sepal Length: ",mean(iris$Sepal.Length))
+cat("\n Median Sepal Length: ",median(iris$Sepal.Length))
+cat("\n Mode Sepal Length: ",getmode(iris$Sepal.Length))
+
+# 1.2 Measures of Dispersion
+
+cat("\n Variance: ", var(iris$Sepal.Length))
+cat("\n Standard Deviation: ", sd(iris$Sepal.Length))
+cat("\n Range: ", range(iris$Sepal.Length))
+cat("\n Interquartile Range (IQR): ", IQR(iris$Sepal.Length))
+
+# 1.3 Correlation
+
+cor(iris[, 1:4])
+
+# 2. Graphical Methods for EDA
+
+# 2.1 Distribution Histograms and Density Plots
+
+install.packages("ggplot2")
+library(ggplot2)
+
+ggplot(iris, aes(x = Sepal.Length)) +
+  geom_histogram(binwidth = 0.2, fill = "blue", color = "white", alpha = 0.7) +
+  labs(title = "Histogram of Sepal Length", x = "Sepal Length", y = "Frequency") +
+  theme_minimal()
+
+# density curve for Sepal Length
+
+ggplot(iris, aes(x = Sepal.Length)) +
+  geom_density(fill = "blue", alpha = 0.7) +
+  labs(title = "Density Curve for Sepal Length", x = "Sepal Length", y = "Density") +
+  theme_minimal()
+
+# 2.2 Box Plot
+
+ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
+  geom_boxplot() +
+  labs(title = "Box Plot of Sepal Length by Species", x = "Species", y = "Sepal Length") +
+  theme_minimal()
+
+# 2.3 Scatter Plot
+
+ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width, color = Species)) +
+  geom_point() +
+  labs(title = "Scatter Plot of Sepal Length vs Sepal Width", x = "Sepal Length", y = "Sepal Width") +
+  theme_minimal()
+
+# 2.4 Pairwise Plot
+
+pairs(iris[, 1:4], col = iris$Species, pch = 21)
+
+
+
+
+
+
+# Descriptive Statistic in R
+
+# 1. Loading the Data
+data(iris)
+df <- iris
+
+head(df)
+
+# 2. Finding Minimum and Maximum Values
+
+cat("Minimum Sepal Length:", min(df$Sepal.Length), "\n")
+cat("Maximum Sepal Length:", max(df$Sepal.Length), "\n")
+
+# 3. Calculating Mean, Median and Quartiles
+
+cat("Mean of Sepal Length:", mean(df$Sepal.Length), "\n")
+cat("Median of Sepal Length:", median(df$Sepal.Length), "\n")
+cat("1st Quartile of Sepal Length:", quantile(df$Sepal.Length, 0.25), "\n")
+cat("3rd Quartile of Sepal Length:", quantile(df$Sepal.Length, 0.75), "\n")
+cat("Interquartile Range of Sepal Length:", IQR(df$Sepal.Length), "\n")
+
+# 4. Standard Deviation and Variance
+
+cat("Standard Deviation of Sepal Length:", sd(df$Sepal.Length), "\n")
+cat("Variance of Sepal Length:", var(df$Sepal.Length), "\n")
+
+# 5. Five-Number Summary 
+
+# fivenum() function provides a quick summary of the data, 
+# including the minimum, 1st quartile, median, 3rd quartile and maximum
+
+cat("Five-number summary of Sepal Length:\n", fivenum(df$Sepal.Length), "\n")
+
+# 6. Summary Function
+cat("Summary of the dataset:\n\n")
+summary(df)
+
+# 7. Grouping by Species
+by(df, df$Species, summary)
+
+
+# 7. Using Additional Packages for Descriptive Statistics
+# 7.1. Pastecs Package
+
+install.packages("pastecs")
+library(pastecs)
+stat.desc(df)
+
+# 7.2. Psych Package
+install.packages("psych")
+library(psych)
+
+describe(iris)
+
+# Some new plots 
+
+# Scatter Plot
+
+plot(df$Sepal.Length, df$Petal.Length,
+     main = "Scatter Plot of Sepal Length vs Petal Length",
+     xlab = "Sepal Length (cm)",
+     ylab = "Petal Length (cm)",
+     pch = 20,                
+     col = "purple",            
+     cex = 1.5,
+)
+
+# QQ Plot
+# It compares the quantiles of the data against 
+# the quantiles of a normal distribution
+
+qqnorm(iris$Sepal.Length,
+       main = "Q-Q Plot of Sepal Length",
+       xlab = "Theoretical Quantiles",
+       ylab = "Sample Quantiles",
+       col = "darkgreen",         
+       pch = 20,              
+       cex = 1.5
+)
+
+qqline(x, col = "red", lwd = 2)
+
+# Line Plot
+
+plot(iris$Sepal.Length, type='o',
+     col = "darkred", xlab = "Size",
+     ylab = "Sepal length",
+     main = "Iris sepal length")
+
+# Correlation Plot
+
+install.packages("corrplot")
+library(corrplot)
+
+corr_matrix <- cor(data.matrix(df[, sapply(df, is.numeric)]))  
+
+corrplot(corr_matrix, 
+         method = "circle",      
+         type = "upper",            
+         col = colorRampPalette(c("blue", "white", "lightblue"))(200),  
+         tl.col = "black",          
+         addCoef.col = "black",     
+         number.cex = 1,       
+         diag = TRUE)
+
+# Density Plot
+
+install.packages('ggplot2') 
+install.packages('readxl') 
+
+library(readxl)
+library(ggplot2)
+
+ggplot(iris, aes(x = Sepal.Length)) +
+  geom_density(fill = "red", alpha = 0.5) +  
+  labs(title = "Density plot of Sepal Length", x = "Sepal Length", y = "Density") +
+  theme_minimal()
+
+# plot the density plot as well as histogram on the same plot
+
+ggplot(iris, aes(x = Sepal.Length)) +
+  geom_histogram(aes(y = ..density..), fill = "lightblue", color = "black", bins = 30) + 
+  geom_density(color = "red", size = 1.5) +  
+  labs(title = "Iris Sepal Length", x = "Sepal Length", y = "Density") +
+  theme_minimal()
